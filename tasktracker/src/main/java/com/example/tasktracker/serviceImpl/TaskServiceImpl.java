@@ -73,7 +73,7 @@ public class TaskServiceImpl implements TaskService {
         taskRepository.deleteById(taskId);
     }
     
-    // Aggregation logic
+    // Aggregation
     @Override
     public List<UserTaskCountResponseDto> getUserWiseTaskCount() {
         return taskRepository.getUserWiseTaskCount();

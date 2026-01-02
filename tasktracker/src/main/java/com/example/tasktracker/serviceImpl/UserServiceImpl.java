@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,6 +27,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto createUser(UserRequestDto userRequestDto) {
+        // Check if email already exists
+        Optional<User> existingUser = userRepository.findByEmail(userRequestDto.getEmail());
+        if (existingUser.isPresent()) {
+            throw new ResourceNotFoundException("Email already exists: " + userRequestDto.getEmail());
+        }
+        
         User user = new User();
         BeanUtils.copyProperties(userRequestDto, user);
         user.setCreatedAt(LocalDateTime.now());
@@ -48,15 +55,15 @@ public class UserServiceImpl implements UserService {
     
     @Override
     public void deleteUser(String userId) {
-        // 1️⃣ Check user exists
+        // 1Check user exists
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> 
                         new ResourceNotFoundException("User not found with id: " + userId));
 
-        // 2️⃣ Delete all tasks of this user (CASCADE STEP)
+        // Delete all tasks of this user (CASCADE STEP)
         taskRepository.deleteByUserId(userId);
 
-        // 3️⃣ Delete user
+        // Delete user
         userRepository.delete(user);
     }
 }

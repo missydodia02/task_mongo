@@ -12,6 +12,6 @@ public interface TaskService {
     List<TaskResponseDto> getTasksByUserId(String userId);
     void deleteTask(String id);
     
-    //Aggregation API
+    //Aggregation
     List<UserTaskCountResponseDto> getUserWiseTaskCount();
 }

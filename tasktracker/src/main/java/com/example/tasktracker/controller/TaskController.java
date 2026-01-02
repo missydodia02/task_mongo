@@ -42,7 +42,7 @@ public class TaskController {
         return ResponseEntity.noContent().build();
     }
     
-    // 🔥 Aggregation endpoint
+    //Aggregation
     @GetMapping("/report/user-wise")
     public ResponseEntity<List<UserTaskCountResponseDto>> getUserWiseTaskCount() {
         List<UserTaskCountResponseDto> report = taskService.getUserWiseTaskCount();
